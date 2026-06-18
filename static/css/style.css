@@ -1,7 +1,20 @@
 body{
-    background:#f8f9fa;
+    background:#f5f7fa;
+}
+
+.dashboard-card{
+    border:none;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
 }
 
 .card{
-    box-shadow:0 0 10px rgba(0,0,0,0.1);
+    border-radius:12px;
+}
+
+table{
+    background:white;
+}
+
+img{
+    border-radius:8px;
 }

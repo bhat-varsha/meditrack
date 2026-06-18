@@ -2,35 +2,66 @@
 
 {% block content %}
 
+<h2>Add Equipment</h2>
+
 <form method="POST"
-enctype="multipart/form-data">
+      enctype="multipart/form-data">
 
-<input class="form-control mb-2"
-name="equipment_name"
-placeholder="Equipment Name">
+    <div class="mb-3">
+        <label>Equipment Name</label>
+        <input type="text"
+               name="equipment_name"
+               class="form-control"
+               required>
+    </div>
 
-<input class="form-control mb-2"
-name="serial_number"
-placeholder="Serial Number">
+    <div class="mb-3">
+        <label>Serial Number</label>
+        <input type="text"
+               name="serial_number"
+               class="form-control"
+               required>
+    </div>
 
-<input class="form-control mb-2"
-name="department"
-placeholder="Department">
+    <div class="mb-3">
+        <label>Department</label>
+        <input type="text"
+               name="department"
+               class="form-control">
+    </div>
 
-<input class="form-control mb-2"
-type="date"
-name="purchase_date">
+    <div class="mb-3">
+        <label>Purchase Date</label>
+        <input type="date"
+               name="purchase_date"
+               class="form-control">
+    </div>
 
-<input class="form-control mb-2"
-name="status">
+    <div class="mb-3">
+        <label>Status</label>
 
-<input class="form-control mb-2"
-type="file"
-name="image">
+        <select name="status"
+                class="form-select">
 
-<button class="btn btn-primary">
-Save
-</button>
+            <option>Active</option>
+            <option>Maintenance</option>
+            <option>Retired</option>
+
+        </select>
+
+    </div>
+
+    <div class="mb-3">
+        <label>Upload Image</label>
+
+        <input type="file"
+               name="image"
+               class="form-control">
+    </div>
+
+    <button class="btn btn-success">
+        Save Equipment
+    </button>
 
 </form>
 

@@ -2,32 +2,61 @@
 
 {% block content %}
 
-<h3>{{ equipment[1] }}</h3>
+<h2>{{ equipment.equipment_name }}</h2>
 
-<img src="{{ equipment[6] }}"
-width="200">
+{% if equipment.image_url %}
+<img src="{{ equipment.image_url }}"
+     width="250"
+     class="mb-3">
+{% endif %}
 
-<a href="/maintenance/add/{{ equipment[0] }}"
-class="btn btn-primary">
-Add Maintenance
+<table class="table table-bordered">
+
+<tr>
+    <th>Serial Number</th>
+    <td>{{ equipment.serial_number }}</td>
+</tr>
+
+<tr>
+    <th>Department</th>
+    <td>{{ equipment.department }}</td>
+</tr>
+
+<tr>
+    <th>Status</th>
+    <td>{{ equipment.status }}</td>
+</tr>
+
+<tr>
+    <th>Purchase Date</th>
+    <td>{{ equipment.purchase_date }}</td>
+</tr>
+
+</table>
+
+<a href="/maintenance/add/{{ equipment.equipment_id }}"
+   class="btn btn-primary">
+    Add Maintenance
 </a>
 
 <hr>
 
-<h4>Maintenance History</h4>
+<h3>Maintenance History</h3>
 
 <table class="table">
+
+<tr>
+    <th>Date</th>
+    <th>Technician</th>
+    <th>Issue</th>
+</tr>
 
 {% for log in logs %}
 
 <tr>
-
-<td>{{ log[2] }}</td>
-
-<td>{{ log[3] }}</td>
-
-<td>{{ log[4] }}</td>
-
+    <td>{{ log.maintenance_date }}</td>
+    <td>{{ log.technician_name }}</td>
+    <td>{{ log.issue_reported }}</td>
 </tr>
 
 {% endfor %}

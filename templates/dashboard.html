@@ -2,20 +2,64 @@
 
 {% block content %}
 
-<h2>Dashboard</h2>
+<h2 class="mb-4">Dashboard</h2>
 
-<div class="card p-3 mb-3">
-<h4>Total Equipment : {{ total_equipment }}</h4>
+<div class="row">
+
+    <div class="col-md-4">
+        <div class="card dashboard-card">
+            <div class="card-body">
+                <h5>Total Equipment</h5>
+                <h2>{{ total_equipment }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card dashboard-card">
+            <div class="card-body">
+                <h5>Overdue Maintenance</h5>
+                <h2>{{ overdue }}</h2>
+            </div>
+        </div>
+    </div>
+
 </div>
 
-<div class="card p-3 mb-3">
-<h4>Overdue Maintenance : {{ overdue }}</h4>
-</div>
+<br>
 
-<ul>
-{% for item in status_counts %}
-<li>{{ item[0] }} : {{ item[1] }}</li>
-{% endfor %}
-</ul>
+<div class="card">
+
+    <div class="card-header">
+        Equipment Status Summary
+    </div>
+
+    <div class="card-body">
+
+        <table class="table">
+
+            <thead>
+                <tr>
+                    <th>Status</th>
+                    <th>Count</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for item in status_counts %}
+                <tr>
+                    <td>{{ item.status }}</td>
+                    <td>{{ item.count }}</td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
 
 {% endblock %}

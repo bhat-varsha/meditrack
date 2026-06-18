@@ -2,28 +2,35 @@
 
 {% block content %}
 
+<h2>Add Maintenance Record</h2>
+
 <form method="POST">
 
-<input class="form-control mb-2"
-type="date"
-name="maintenance_date">
+    <input class="form-control mb-3"
+           type="date"
+           name="maintenance_date"
+           required>
 
-<input class="form-control mb-2"
-name="technician_name">
+    <input class="form-control mb-3"
+           name="technician_name"
+           placeholder="Technician Name"
+           required>
 
-<textarea class="form-control mb-2"
-name="issue_reported"></textarea>
+    <textarea class="form-control mb-3"
+              name="issue_reported"
+              placeholder="Issue Reported"></textarea>
 
-<textarea class="form-control mb-2"
-name="resolution_notes"></textarea>
+    <textarea class="form-control mb-3"
+              name="resolution_notes"
+              placeholder="Resolution Notes"></textarea>
 
-<input class="form-control mb-2"
-type="date"
-name="next_due_date">
+    <input class="form-control mb-3"
+           type="date"
+           name="next_due_date">
 
-<button class="btn btn-success">
-Save
-</button>
+    <button class="btn btn-success">
+        Save Maintenance Record
+    </button>
 
 </form>
 
