@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Dashboard</h2>
+
+<div class="card p-3 mb-3">
+<h4>Total Equipment : {{ total_equipment }}</h4>
+</div>
+
+<div class="card p-3 mb-3">
+<h4>Overdue Maintenance : {{ overdue }}</h4>
+</div>
+
+<ul>
+{% for item in status_counts %}
+<li>{{ item[0] }} : {{ item[1] }}</li>
+{% endfor %}
+</ul>
+
+{% endblock %}

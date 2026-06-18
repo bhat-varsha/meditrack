@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h3>{{ equipment[1] }}</h3>
+
+<img src="{{ equipment[6] }}"
+width="200">
+
+<a href="/maintenance/add/{{ equipment[0] }}"
+class="btn btn-primary">
+Add Maintenance
+</a>
+
+<hr>
+
+<h4>Maintenance History</h4>
+
+<table class="table">
+
+{% for log in logs %}
+
+<tr>
+
+<td>{{ log[2] }}</td>
+
+<td>{{ log[3] }}</td>
+
+<td>{{ log[4] }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

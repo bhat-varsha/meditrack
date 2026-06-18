@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<form method="POST"
+enctype="multipart/form-data">
+
+<input class="form-control mb-2"
+name="equipment_name"
+placeholder="Equipment Name">
+
+<input class="form-control mb-2"
+name="serial_number"
+placeholder="Serial Number">
+
+<input class="form-control mb-2"
+name="department"
+placeholder="Department">
+
+<input class="form-control mb-2"
+type="date"
+name="purchase_date">
+
+<input class="form-control mb-2"
+name="status">
+
+<input class="form-control mb-2"
+type="file"
+name="image">
+
+<button class="btn btn-primary">
+Save
+</button>
+
+</form>
+
+{% endblock %}

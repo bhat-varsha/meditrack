@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<a href="/equipment/add"
+class="btn btn-success mb-3">
+Add Equipment
+</a>
+
+<table class="table table-bordered">
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Image</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+{% for e in equipment %}
+
+<tr>
+
+<td>{{ e[0] }}</td>
+
+<td>{{ e[1] }}</td>
+
+<td>
+<img src="{{ e[6] }}"
+width="100">
+</td>
+
+<td>{{ e[5] }}</td>
+
+<td>
+
+<a href="/equipment/{{ e[0] }}"
+class="btn btn-info">
+View
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

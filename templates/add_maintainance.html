@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<form method="POST">
+
+<input class="form-control mb-2"
+type="date"
+name="maintenance_date">
+
+<input class="form-control mb-2"
+name="technician_name">
+
+<textarea class="form-control mb-2"
+name="issue_reported"></textarea>
+
+<textarea class="form-control mb-2"
+name="resolution_notes"></textarea>
+
+<input class="form-control mb-2"
+type="date"
+name="next_due_date">
+
+<button class="btn btn-success">
+Save
+</button>
+
+</form>
+
+{% endblock %}
